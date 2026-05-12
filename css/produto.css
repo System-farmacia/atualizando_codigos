@@ -1,0 +1,424 @@
+* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+:root {
+    --primary-color: #0A3871;
+    --secondary-color: #F3F5FC;
+    --tertiary-color: #495057;
+    --quaternary-color: #343A40;
+}
+
+body {
+    background-color: #ffffff;
+    font-family: 'Inter', sans-serif;
+}
+
+/*NAVBAR*/
+header {
+    background-color: #1E2842; /* Cor de fundo do header */
+    position: sticky; /* Mantém a posição fixa do banner */
+    margin-bottom: 20px; /* Espaçamento abaixo do header */
+    top: 0;
+    left: 0;
+    display: flex; /*ele permite organizar os elementos em linha ou coluna*/
+    justify-content: space-between; /* Distribui os itens com espaço entre eles */
+    align-items: center; /* Alinha os itens verticalmente ao centro */
+    padding: 10px 80px; /* Espaçamento interno aumentado para mais espaço das margens */
+    border-bottom: 20px solid #86c541; /* Borda na parte inferior do header */
+    z-index: 1000; /* Garante que o header fique acima de outros elementos */
+}
+
+li, a, button {
+    font-size: 16px; /* Tamanho da fonte */
+    color: #FFFFFF; /* Cor do texto */
+    text-decoration: none; /* Remove sublinhado dos links */
+}
+
+.logotipo {
+    margin-right: auto; /* Empurra o logotipo para a esquerda */ 
+    width: 150px; /* Ajuste conforme o tamanho desejado */
+    height: auto; /* Mantém a proporção da imagem */
+}
+
+.menu {
+    list-style: none; /* Remove os marcadores da lista */
+}
+
+.menu li {
+    display: inline-block; /* Exibe os itens do menu em linha */
+    padding: 0px 20px; /* Espaçamento entre os itens do menu */
+}
+
+.menu li a:hover {
+    color: #86c541; /* Cor do texto ao passar o mouse */
+}
+
+.icone {
+    width: 30px;
+    height: 24px;
+    margin-left: 10px;
+    filter: invert(1); /* Inverte as cores para branco, adequado ao fundo escuro */
+}
+
+.container{
+    /* background-color: #5a8bc7; */
+    height: 100%;
+    margin: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.titulo-principal{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-size: 2rem;
+    margin: 20px 0;
+    color: #0A3871;
+}
+
+.container-produto{
+    /* background-color: #5a8bc7; */
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    grid-template-areas: 
+    "filtro produto produto produto produto"
+    "filtro produto produto produto produto"
+    "filtro anuncio anuncio anuncio anuncio";
+    gap: 20px;
+}
+
+.filtro{
+    background-color: #ffffff;
+    width: 100%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    flex-direction: column;
+    grid-area: filtro;
+}
+
+fieldset{
+    border: none;
+}
+
+.filtro-categoria{
+    /* background-color: aqua; */
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 1fr);
+}
+
+.titulo-categoria{
+    /* background-color: rgb(102, 1, 1); */
+    font-size: 1.2rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #319b3f;
+}
+
+.filtro-item{
+    /* background-color: #abdb78; */
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    gap: 10px;
+    font-size: 0.8rem;
+    padding: 5px;
+    border-bottom: gray solid 1px;
+    border-radius: 5px;
+
+}
+
+.anuncio{
+    /* background-color: rgb(102, 1, 1); */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    grid-area: anuncio;
+    gap: 10px;
+}
+
+.img-anuncio{
+    /* background-color: sandybrown; */
+    width: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.produtos{
+    /* background-color: rgb(102, 1, 1); */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    grid-area: produto;
+    gap: 20px;
+    padding:20px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+}
+
+/* Ajuste o Card para ser um flexbox que estica por igual */
+.produto-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column; /* Alinha imagem em cima, info embaixo */
+    height: 100%;           /* Força todos os cards da linha a terem a mesma altura */
+    overflow: hidden;
+}
+
+.produto-card__imagem {
+    width: 100%;
+    height: 220px; 
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    padding: 15px; 
+    background-color: #fff; 
+    box-sizing: border-box;
+    flex-shrink: 0; /* IMPEDE que a imagem diminua para dar espaço ao texto */
+}
+
+.produto-card__img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; 
+}
+
+.produto-card__info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Faz esta parte ocupar todo o espaço restante */
+    text-align: center;
+}
+
+.produto-card__nome {
+    font-size: 1.1rem;
+    margin: 5px 0;
+    min-height: 40px; /* Reserva espaço para nomes de 2 linhas */
+}
+
+.produto-card__descricao {
+    flex-grow: 1; /* Empurra o preço para o rodapé do card */
+    margin-bottom: 10px;
+}
+
+
+/* Estilização do Botão */
+.produto-card__botao {
+    background-color: #007bff; /* Cor azul padrão, pode mudar para a cor da sua marca */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px; /* Espaço entre o preço e o botão */
+    transition: background-color 0.2s, transform 0.1s;
+    width: 100%; /* Botão ocupa toda a largura do card */
+}
+
+.produto-card__botao:hover {
+    background-color: #0056b3;
+}
+
+.produto-card__botao:active {
+    transform: scale(0.98); /* Efeito de clique */
+}
+
+/* Ajuste no container de info para alinhar tudo */
+.produto-card__info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; 
+    text-align: center;
+    justify-content: space-between; /* Distribui o espaço entre os elementos */
+}
+
+.produto-card__descricao {
+    flex-grow: 1; /* Faz a descrição ocupar o espaço livre, empurrando preço/botão para baixo */
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.produto-card__link {
+    text-decoration: none; /* Remove sublinhado do link */
+    width: 100%;
+    display: block; /* Faz o link ocupar a largura toda */
+    margin-top: 15px;
+}
+
+.produto-card__botao {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%; /* Botão preenche o link */
+    transition: background 0.2s;
+}
+
+.produto-card__botao:hover {
+    background-color: #0056b3;
+}
+
+
+/*FOOTER*/ 
+footer{  
+    width: 100%; /* Faz o rodapé ocupar toda a largura da tela */
+    color: #f9fafb; /* Define a cor do texto dentro do rodapé (um tom claro) */
+}
+
+.footer-link{
+    text-decoration: none; /* Remove o sublinhado padrão dos links */
+}
+
+.footer-container{
+    background-color: #1E2842; /* Define a cor de fundo do rodapé*/
+    display: grid; /* Organiza os elementos em forma de grade */
+    grid-template-columns: repeat(4, 1fr); /* Divide em 4 colunas iguais */
+    padding: 3rem 3.5rem; /* Espaçamento interno (em cima/baixo 3rem, lados 3.5rem) */
+}
+
+.footer-contacts img{
+    margin-bottom: 0.75rem; /* Dá espaço abaixo das imagens de contato */
+}
+
+.footer-socialmidia{
+    display: flex; /* Organiza os ícones em linha */
+    gap: 2rem; /* Espaço entre os ícones */
+    margin-top: 1.5rem; /* Espaço acima do bloco de ícones */
+}
+
+.footer-socialmidia .footer-link{
+    display: flex; 
+    align-items: center; /* Centraliza o ícone verticalmente */
+    justify-content: center; /* Centraliza o ícone horizontalmente */
+    height: 2.5rem; /* Altura do botão/ícone */
+    width: 2.5rem; /* Largura do botão/ícone */
+    color: #f9fafb; /* Cor do ícone*/
+    border-radius: 50%; /* Deixa o botão redondo */
+    transition: all 0.4s; /* Faz animações suaves em 0.4 segundos */
+}
+
+.footer-socialmidia .footer-link i{
+    font-size: 1.25rem; /* Define o tamanho do ícone dentro do botão */
+}
+
+.footer-socialmidia .footer-link:hover{
+    opacity: 0.8; /* Quando passa o mouse, o botão fica levemente transparente */
+}
+
+#instagram{
+    background: linear-gradient(#7f37c9, #ff2992, #ff9807); /* Fundo colorido em degradê para o botão do Instagram */
+}
+
+#github{
+    background-color: #4267b3; /* Fundo azul para o botão do GitHub */
+}
+
+#whatsapp{
+    background-color: #25d366; /* Fundo verde para o botão do WhatsApp */
+}
+
+.footer-list{
+    display: flex; /* Organiza os itens em linha flexível */
+    flex-direction: column; /* Coloca os itens em coluna (um embaixo do outro) */
+    gap: 0.75rem; /* Espaço entre os itens da lista */
+    list-style: none; /* Remove as bolinhas padrão da lista */
+}
+
+.footer-list .footer-link{
+    color: #f9fafb; /* Cor clara para os links */
+    transition: all 0.4s; /* Animação suave ao mudar de cor */
+}
+
+.footer-list .footer-link:hover{
+    color:#25d366; /* Quando passa o mouse, o link fica verde */
+}
+
+.footer-feedback{
+    display: flex; /* Organiza os elementos em linha flexível */
+    flex-direction: column; /* Coloca os elementos em coluna */
+    gap: 1.5rem; /* Espaço entre os elementos */
+}
+
+.input-group{
+    background-color: #f9fafb; /* Fundo branco para o campo de entrada */
+    display: flex; /* Organiza o campo e o botão em linha */
+    align-items: center; /* Centraliza verticalmente */
+    border-radius: 4px; /* Bordas levemente arredondadas */
+    color: #0c111b; /* Cor do texto dentro do campo */
+}
+
+.input-group input{
+    all: unset; /* Remove todas as configurações padrão do input */
+    padding: 0.75rem; /* Espaço interno dentro do campo */
+    width: 100%; /* Faz o campo ocupar toda a largura disponível */
+}
+
+.input-group button{
+    background-color: #319b3f; /* Fundo verde para o botão */
+    border: none; /* Remove a borda padrão */
+    color: #f9fafb; /* Cor do texto do botão (clara) */
+    padding: 0px 1.25rem; /* Espaço interno (sem em cima/baixo, 1.25rem nos lados) */
+    height: 100%; /* Faz o botão ter a mesma altura do campo */
+    border-radius: 0px 6px 6px 0px; /* Bordas arredondadas só no lado direito */
+    transition: all 0.4s; /* Animação suave ao interagir */
+}
+
+.input-group button:hover{
+    opacity: 0.8; /* Botão fica levemente transparente ao passar o mouse */
+}
+
+.footer-copyright{
+    display: flex; /* Organiza os elementos em linha flexível */
+    flex-direction: column; /* Coloca os elementos em coluna */
+    align-items: center; /* Centraliza horizontalmente */
+    text-align: center; /* Centraliza o texto */
+    background-color: #0c111b; /* Fundo bem escuro */
+    font-size: 0.75rem; /* Texto pequeno */
+    padding: 1.5rem; /* Espaço interno */
+    font-weight: 100; /* Texto bem fino */
+}
+
+@media screen and (max-width: 768px){
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr); /* Em telas menores, divide em 2 colunas */
+        gap: 2rem; /* Espaço entre as colunas */
+    }
+}
+
+@media screen and (max-width: 426px){
+    .footer-container {
+        grid-template-columns: repeat(1, 1fr); /* Em telas bem pequenas, só 1 coluna */
+        padding: 3rem, 2rem; /* Espaçamento interno (mas aqui tem um erro: deveria ser espaço, não vírgula) */
+    }
+}
+
